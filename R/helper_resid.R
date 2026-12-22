@@ -42,7 +42,7 @@ helper_resid <- function(type = NA, model){
 
     # Default: Pearson residuals (condtional on BLUPs)
     if(is.na(type) | type == "pearson"){
-      return(resid(model, type = "response") / summary(model)$sigma)
+      return(resid(model, type = "pearson"))
     } else if (type == "response"){
       return(resid(model, type = "response"))
     }
